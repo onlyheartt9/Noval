@@ -1,0 +1,7 @@
+export type ForceType = {
+    id: bigint | number;
+    created_at: Date | string;
+    user_id: string;
+    name: string;
+    description: string;
+  };
