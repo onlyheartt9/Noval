@@ -5,8 +5,9 @@ import "./globals.css";
 import "tldraw/tldraw.css";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import '@ant-design/v5-patch-for-react-19';
-
+import "@ant-design/v5-patch-for-react-19";
+import Providers from "@/components/SupabaseProvider/Providers";
+import { headers } from "next/headers";
 
 const defaultUrl = process.env.VERCEL_URL
   ? `https://${process.env.VERCEL_URL}`
@@ -26,13 +27,32 @@ const geistSans = Geist({
 
 export default async function RootLayout({
   children,
+  ...params
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   const supabase = await createClient();
   const { data, error } = await supabase.auth.getClaims();
+  const headersList = await headers();
+  const host = headersList.get("host");
+  const pathname = headersList.get("referer")?.split(host || "")[1];
+  const data1 = {
+    host:headersList.get("host"),
+    referer:headersList.get("referer"),
+    pathname:headersList.get("pathname"),
+    search:headersList.get("search"),
+    hash:headersList.get("hash"),
+    origin:headersList.get("origin"),
+    protocol:headersList.get("protocol"),
+  }
+
+  // const pathname = request.nextUrl.pathname
   if (error || !data?.claims) {
-    redirect("/auth/login");
+    console.log("error", data1);
+    // const aaa = await params();
+    if (pathname !== "/auth/login") {
+      // redirect("/auth/login");
+    }
   }
   return (
     <html lang="en" suppressHydrationWarning>
@@ -43,7 +63,7 @@ export default async function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          {children}
+          <Providers>{children}</Providers>
         </ThemeProvider>
       </body>
     </html>

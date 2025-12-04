@@ -7,6 +7,9 @@ import ArticleIcon from "@mui/icons-material/Article";
 import InsertPhotoIcon from "@mui/icons-material/InsertPhoto";
 import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import { zoomToShape } from "./utils";
+import { useStore } from "@/stores";
+import { Tag } from "antd";
+import { CloseOutlined } from "@ant-design/icons";
 // import { chatMessage } from "@/services/ai";
 export function ChatInput({}: any) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -43,7 +46,8 @@ export function ChatInput({}: any) {
   };
   return (
     <div className="flex flex-col gap-[8px]  w-[700px]">
-      <SelectShape></SelectShape>
+      <SelectContent></SelectContent>
+      {/* <SelectShape></SelectShape> */}
       <div
         className={classNames(
           "relative  flex flex-col  h-fit bg-[#fff] rounded-md !box-content",
@@ -151,5 +155,34 @@ const SelectShape = () => {
         </div>
       )}
     </>
+  );
+};
+
+const SelectContent = () => {
+  const { selectedCharacters, setSelectedCharacters } = useStore();
+  console.log(selectedCharacters);
+  return (
+    <div>
+      <div className="flex items-center gap-[8px]">
+        <div>选中角色</div>
+        {selectedCharacters.map((character) => (
+          <Tag
+            key={character.id}
+            color="blue"
+            className="text-[16px] flex items-center gap-[4px] cursor-pointer"
+          >
+            {character.name}
+            <CloseOutlined
+              className="cursor-pointer"
+              onClick={() => {
+                setSelectedCharacters(
+                  selectedCharacters.filter((c) => c.id !== character.id)
+                );
+              }}
+            />
+          </Tag>
+        ))}
+      </div>
+    </div>
   );
 };

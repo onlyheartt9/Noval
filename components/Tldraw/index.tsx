@@ -14,7 +14,6 @@ import {
 import { CustomShapeUtil } from "./Test";
 import { MyCustomTool } from "./CustomTool";
 import { CustomTextShape } from "./CustomText";
-import { Button } from "@mui/material";
 import { ItemToolBar } from "./components/ItemToolBar";
 import { AiReplyContentShape } from "./components/AiReplyContent";
 import {
@@ -25,6 +24,7 @@ import {
 } from "./components/utils";
 import { title } from "process";
 import { ChatInput } from "./components/ChatInput";
+import { Button } from "antd";
 // import { NewGameShape } from "./components/NewGame";
 //@ts-ignore
 SelectTool.id = "my-custom-tool";
@@ -55,8 +55,8 @@ export default function OnTheCanvasExample() {
           editor.user.updateUserPreferences({ isSnapMode: true });
         }}
       >
-        <Bar></Bar>
-        <ItemToolBar></ItemToolBar>
+        {/* <Bar></Bar> */}
+        {/* <ItemToolBar></ItemToolBar> */}
         <div className=" absolute left-[50%] bottom-[0] pb-[20px] translate-x-[-50%]">
           <ChatInput></ChatInput>
         </div>

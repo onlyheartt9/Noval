@@ -24,6 +24,7 @@ export const ItemToolBar = () => {
             className=" cursor-pointer"
             onClick={onDelete}
           ></DeleteOutlineIcon>
+          {/* 456 */}
         </TldrawCard>
       )}
     </>
