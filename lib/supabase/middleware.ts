@@ -47,18 +47,32 @@ export async function updateSession(request: NextRequest) {
   const { data } = await supabase.auth.getClaims();
   const user = data?.claims;
   
-  // if (
-  //   request.nextUrl.pathname !== "/" &&
-  //   !user &&
-  //   !request.nextUrl.pathname.startsWith("/login") &&
-  //   !request.nextUrl.pathname.startsWith("/auth")
-  // ) {
-  //   console.log("是这里跳转了吗")
-  //   // no user, potentially respond by redirecting the user to the login page
-  //   const url = request.nextUrl.clone();
-  //   url.pathname = "/auth/login";
-  //   return NextResponse.redirect(url);
-  // }
+  // 定义需要保护的路由
+  const protectedRoutes = ['/protected', '/home', '/profile', '/settings'];
+  // 定义公开的认证相关路由
+  const authRoutes = ['/auth/login', '/auth/register', '/auth/reset-password', '/auth/update-password', '/auth/callback'];
+  
+  const pathname = request.nextUrl.pathname;
+  
+  // 检查是否是受保护的路由
+  const isProtectedRoute = protectedRoutes.some(route => pathname.startsWith(route));
+  // 检查是否是认证路由
+  const isAuthRoute = authRoutes.some(route => pathname.startsWith(route));
+  
+  // 如果是受保护的路由且用户未登录，重定向到登录页
+  if (isProtectedRoute && !user) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/auth/login";
+    url.searchParams.set('redirect', pathname);
+    return NextResponse.redirect(url);
+  }
+  
+  // 如果用户已登录且访问认证页面，重定向到首页
+  if (isAuthRoute && user && !pathname.startsWith('/auth/callback')) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/home";
+    return NextResponse.redirect(url);
+  }
 
   // IMPORTANT: You *must* return the supabaseResponse object as it is.
   // If you're creating a new response object with NextResponse.next() make sure to:
