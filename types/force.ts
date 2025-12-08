@@ -4,6 +4,7 @@ export type ForceType = {
   user_id?: string | null;
   name?: string | null;
   description?: string | null;
+  noval_id?: bigint | number | null;
 };
 
 // 创建势力数据的类型（不需要 id 和 created_at）

@@ -5,6 +5,7 @@ export type ChapterType = {
   characters?: any | null; // jsonb 类型
   content?: string | null;
   title?: string | null;
+  noval_id?: bigint | number | null;
 };
 
 // 创建章节数据的类型（不需要 id 和 created_at）

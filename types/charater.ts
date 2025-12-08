@@ -12,6 +12,7 @@ export type CharacterType = {
   stage?: string | null;
   stage_description?: string | null;
   items?: string | null;
+  noval_id?: bigint | number | null;
 };
 
 // 创建角色数据的类型（不需要 id 和 created_at）

@@ -5,4 +5,5 @@ export * from './charater';
 export * from './event';
 export * from './force';
 export * from './instrument';
+export * from './noval';
 
